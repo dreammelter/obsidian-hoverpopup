@@ -1,6 +1,7 @@
 # Hover Popup by COGQOD
 
-> [!IMPORTANT] Theme Snippets Branch
+> [!IMPORTANT]
+> Theme Snippets Branch
 > COGQOD's theme features a lot of cool and quirky cyber designs and animations. I've turned some of them into CSS snippets so they can be dropped into any theme!
 > Style Settings Support included.
 
