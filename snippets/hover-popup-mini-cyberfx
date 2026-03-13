@@ -1,0 +1,337 @@
+/* ========== CREDITS =========
+    Original Author: COGQOD -- https://github.com/COGQOD/hoverpopup-obsidian-theme
+    Support them via:
+        - Patreon: https://www.patreon.com/c/cogqod/
+        - 引力圈 Unifans: https://app.unifans.io/c/cogqod
+
+    Style Settings + Snippets Repack: dreammelter -- https://github.com/dreammelter/obsidian-hoverpopup
+*/
+
+/* #region Style Settings */
+
+/* @settings
+
+name: Mini CyberFX
+id: minifx-snippet-toggles
+settings:
+  - 
+    id: minifx-blockquotes
+    title: Blockquotes
+    description: Draw a pleasing gray border around blockquotes.
+    type: class-toggle
+  - 
+    id: minifx-winbtns
+    title: Animated Window Buttons
+    description: Give life to the buttons of the side and title bars.
+    type: class-toggle
+  - 
+    id: minifx-highlighter
+    title: Highlights
+    description: Scan highlighted text with a green bar.
+    type: class-toggle
+  - 
+    id: minifx-hr
+    title: Horizontal Rule/Divider
+    description: (( o O o ))
+    type: class-toggle
+*/
+
+/* #endregion*/
+
+/* #region Dark Theme Color Overrides */
+.theme-dark {
+    ---BBB: true;
+    --color-main-debug: #ff00ff;
+    --color-main-purple: #a464fc;
+    --color-main-green: #00ff6a;
+    --color-main-dark: #101119;
+    --color-main-lightgrey: #5e6280;
+    --color-main-gold: #ffc83d;
+    --color-main-lightdark: #181926;
+    --color-satu-deepgrey: #191b33;
+    --color-satu-grey: #303559;
+    --color-satu-lowicon: #6f74a1;
+    --color-satu-icon: #9198c7;
+    --background-modifier-hover: var(--color-main-purple);
+}
+/* #endregion */
+
+
+/* #region Blockquotes */
+.minifx-blockquotes {
+  .theme-dark{
+    --blockquote-color:var(--color-satu-icon) ;
+
+    --blockquote-border-color: var(--color-satu-lowicon);
+    --blockquote-border-color-deep: var(--color-satu-deepgrey);
+    --blockquote-border-width: 3px;
+  }
+
+  /* preview */
+  .markdown-rendered blockquote {
+    font-style: var(--blockquote-font-style);
+    padding-left: 12px;
+    border-left: var(--blockquote-border-width) solid var(--blockquote-border-color-deep);
+  }
+
+  .markdown-preview-view blockquote p {
+    position: relative;
+    padding-left: 26px;
+    margin-left: -15px;
+    border-left: var(--blockquote-border-width) solid var(--blockquote-border-color);
+    background: var(--color-main-lightdark);
+  }
+
+  .markdown-preview-view blockquote p::after {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--blockquote-border-width));
+    right: 0;
+    width: 0;
+    height: 0;
+    border-right: none;
+    pointer-events: none;
+  }
+  .markdown-preview-view blockquote p:hover::after {
+    border-right: var(--blockquote-border-width) solid var(--blockquote-border-color);
+    border-top: var(--blockquote-border-width) solid var(--blockquote-border-color);
+    border-bottom: var(--blockquote-border-width) solid var(--blockquote-border-color);
+    transition: height 1s ease,width 2s ease 1s;
+    
+    width: 100%;
+    height: 100%;
+  }
+
+  .markdown-preview-view blockquote p:first-of-type::before {
+    content: "❛❛";
+    position: absolute;
+    font-weight: 900;
+    color: var(--blockquote-border-color);
+    font-size: 24px;
+    top: -4px;
+    left: 4px;
+  }
+
+
+  /* edit */
+  .cm-formatting-quote {
+    color: var(--text-faint) !important;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote::before {
+    border-inline-start: var(--blockquote-border-width) solid var(--blockquote-border-color-deep);
+  }
+
+  .markdown-source-view.mod-cm6 .cm-blockquote-border:before {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    color: transparent;
+    border-inline-start: var(--blockquote-border-width) solid var(--blockquote-border-color-deep);
+    pointer-events: none;
+  }
+}
+/* #endregion */
+
+/* #region Window Buttons */
+.minifx-winbtns {
+  .theme-dark {
+    --icon-color-focused: var(--color-main-icon);
+  }
+
+  .menu {
+    border: 2px solid var(--color-main-dark);
+  }
+
+  .menu-item.selected:not(.is-label):not(.is-disabled) {
+    background-color: var(--color-main-grey);
+  }
+
+  /* ♫ ♫ I like them chunky
+  ♫ ♫ Chunky, chunky, chunky, chunky, chunky
+  ♫ ♫ And plumpy
+  ♫ ♫ Plumpy, plumpy, plumpy, plumpy, plumpy */
+
+  .workspace-tab-header-container,
+  .workspace-tab-header-container-inner {
+    overflow: visible;
+  }
+
+  /* 从上至下依次为：左侧栏，右侧栏，上侧栏，下侧栏。保留此行以作参考。
+  div.horizontal-main-container > div > div.workspace-split.mod-horizontal.mod-sidedock.mod-left-split > div:nth-child(5) > div.workspace-tab-header-container > div.workspace-tab-header-container-inner > div > div
+  div.horizontal-main-container > div > div.workspace-split.mod-horizontal.mod-sidedock.mod-right-split > div:nth-child(4) > div.workspace-tab-header-container > div.workspace-tab-header-container-inner > div
+  div.horizontal-main-container > div > div.workspace-split.mod-vertical.mod-root > div > div:nth-child(3) > div.workspace-tab-header-container > div.workspace-tab-header-container-inner > div
+  div.horizontal-main-container > div > div.workspace-split.mod-vertical.mod-root > div > div.workspace-tab-header-container > div.workspace-tab-header-container-inner > div.workspace-tab-header.tappable.is-active */
+
+  /* #region svg icon */
+  .workspace-tab-header .workspace-tab-header-inner-icon svg {
+    color: var(--color-main-icon);
+  }
+
+  .mod-horizontal .workspace-tab-header:hover .workspace-tab-header-inner-icon svg {
+    color: var(--background-primary);
+    animation: cute-bounce 0.6s ease infinite;
+  }
+  @keyframes cute-bounce {
+    0%{ transform: translateY(2px) scaleX(120%) scaleY(90%); }
+    60% { transform: translateY(-2px) scaleX(90%) scaleY(110%); }
+    100% { transform: translateY(2px) scaleX(120%) scaleY(90%); }
+  }
+
+  .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+    color: var(--background-primary);
+  }
+
+  .mod-vertical .workspace-tab-header.is-active .workspace-tab-header-inner-icon svg {
+    color: var(--color-main-icon);
+  }
+  .mod-vertical .workspace-tab-header.is-active:hover .workspace-tab-header-inner-icon svg {
+    transition: all 0.2s;
+    color: var(--text-normal);
+  }
+}
+/* #endregion */
+
+/* #region Highlighter */
+.minifx-highlighter {
+  .theme-dark {
+    --search-result-background: var(--color-main-lightdark);
+  }
+
+  .cm-s-obsidian span.cm-formatting-highlight,
+  .cm-s-obsidian span.cm-highlight {
+    color: var(--background-primary);
+    background-color: var(--color-main-gold);
+    font-weight: 600;
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+    border-radius: 4px;
+  }
+
+  .search-result-file-matched-text {
+    color: var(--color-main-green);
+  }
+
+  .is-flashing {
+    border-radius: 0px;
+    background-color: transparent !important;
+    background-image: linear-gradient(
+      90deg,
+      rgb(from var(--color-main-dark) r g b / 0) 50%,
+      rgb(from var(--color-main-green) r g b / 1) 50%
+    );
+    background-size: 200% 100%;
+    animation: search-horizontal-scan 2s ease forwards,
+              search-horizontal-scan-fade 2s ease 2s forwards;
+    z-index: -1;
+  }
+  @keyframes search-horizontal-scan-fade {
+    from { }
+    to {background-image:none;}
+  }
+
+  .search-result-file-matches {
+    color: var(--color-main-lightgrey);
+  }
+
+  .search-result-file-matched-text,
+  .markdown-preview-view mark {
+    position: relative;
+    border-radius: 4px;
+    color: var(--color-code-p4-white);
+    padding: 0 0px;
+    font-weight: 200;
+    overflow: hidden;
+    background: linear-gradient(
+      90deg,
+      rgb(from var(--color-main-green) r g b / 1) 4px,
+      rgb(from var(--color-main-dark) r g b / 0) 4px
+      );
+    background-size: 200% 100%;
+    animation: search-horizontal-scan 4s linear infinite;
+  }
+  @keyframes search-horizontal-scan {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+  }
+
+  @media (hover: hover) {
+    .search-result-hover-button:hover {
+      opacity: 1;
+      background-color: rgb(from var(--background-modifier-hover) r g b / 50%);
+    }
+  }
+}
+
+/* #endregion */
+
+/* #region Horizontal Rule */
+.minifx-hr {
+  .theme-dark{
+    --color-horizontal-rule: var(--color-main-purple);
+    --color-horizontal-rule-opacity: rgb(var(--color-main-purple) r g b / 0);
+  }
+
+  .cm-line hr,
+  .markdown-preview-view hr {
+    position: relative;
+    border: none;
+    height: 30px;
+    filter: drop-shadow(0 0 5px var(--color-horizontal-rule))
+            drop-shadow(0 0 10px var(--color-horizontal-rule));
+    background: 
+      radial-gradient(circle at center, var(--color-horizontal-rule) 2px, transparent 4px) center / 0% 100% no-repeat,
+      radial-gradient(circle at center, var(--color-horizontal-rule) 2px, transparent 4px) center / 0% 100% no-repeat;
+    
+    overflow: hidden;
+    animation: hr-spread 16s cubic-bezier(0,1,0.2,1) infinite,
+              hr-spread-opacity 16s cubic-bezier(0,1,.83,1) infinite;
+  }
+
+  @keyframes hr-spread {
+    0% {
+      background-size: 100% 100%, 100% 100%, 100% 100%;
+      background-position: center, center, center;
+    }
+    100% {
+      background-size: 196% 100%, 196% 100%, 100% 100%;
+      background-position: left, right, center;
+    }
+  }
+
+  @keyframes hr-spread-opacity {
+    0% { opacity: 0; }
+    20%,80% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .cm-line hr::after,
+  .markdown-preview-view hr::after {
+    /* content: var(--minifx-hr-icon); */
+    content: '🌟';
+    /* ❤︎☂♔⚠︎☄︎☚✧۞⍨👾☢️🆘🌀⚙️🌏*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    transform-origin: 50% 50%;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--background-primary);;
+    background-color: var(--color-horizontal-rule);
+    animation: hr-rotation 16s linear infinite;
+  }
+
+  @keyframes hr-rotation{
+    from { transform: translate(-50%, -50%) rotate(180deg);}
+    to { transform: translate(-50%, -50%) rotate(-180deg);}
+  }
+}
+
+/* #endregion */
